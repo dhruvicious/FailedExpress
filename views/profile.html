@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>{{ user.name }} — Profile</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: "Segoe UI", system-ui, sans-serif;
+                background: #0f0f13;
+                color: #e2e2e9;
+                min-height: 100vh;
+            }
+            .back {
+                display: inline-block;
+                color: #7c6af7;
+                text-decoration: none;
+                font-size: 0.85rem;
+                padding: 1.5rem 2rem;
+            }
+            .back:hover {
+                text-decoration: underline;
+            }
+            .profile {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 2rem;
+            }
+            .avatar {
+                width: 90px;
+                height: 90px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #7c6af7, #06b6d4);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2.5rem;
+                font-weight: 800;
+                margin-bottom: 1.5rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+                font-weight: 800;
+            }
+            .role {
+                font-size: 0.85rem;
+                color: #7c6af7;
+                background: #7c6af722;
+                border: 1px solid #7c6af744;
+                border-radius: 999px;
+                padding: 0.2rem 0.8rem;
+                display: inline-block;
+                margin: 0.5rem 0 1.5rem;
+            }
+            .section {
+                background: #1a1a2e;
+                border: 1px solid #2d2d4e;
+                border-radius: 12px;
+                padding: 1.5rem;
+                margin-bottom: 1.25rem;
+            }
+            .section h3 {
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: #666;
+                margin-bottom: 1rem;
+            }
+            .kv {
+                display: flex;
+                justify-content: space-between;
+                padding: 0.5rem 0;
+                border-bottom: 1px solid #1e1e2e;
+                font-size: 0.9rem;
+            }
+            .kv:last-child {
+                border-bottom: none;
+            }
+            .kv span:first-child {
+                color: #888;
+            }
+            .kv span:last-child {
+                font-weight: 500;
+            }
+            .skills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .skill {
+                background: #0f0f1a;
+                border: 1px solid #2d2d4e;
+                border-radius: 6px;
+                padding: 0.3rem 0.7rem;
+                font-size: 0.8rem;
+            }
+            .admin-badge {
+                background: #f59e0b22;
+                color: #f59e0b;
+                border: 1px solid #f59e0b44;
+                border-radius: 6px;
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+                margin-bottom: 1.25rem;
+            }
+        </style>
+    </head>
+    <body>
+        <a class="back" href="/view/dashboard">← Back to Dashboard</a>
+
+        <div class="profile">
+            <div class="avatar">{{ user.initials }}</div>
+            <h1>{{ user.name }}</h1>
+            <span class="role">{{ user.role }}</span>
+
+            {% if user.is_admin %}
+            <div class="admin-badge">
+                ⚡ Administrator — elevated privileges active
+            </div>
+            {% endif %}
+
+            <div class="section">
+                <h3>Account</h3>
+                <div class="kv">
+                    <span>Email</span><span>{{ user.email }}</span>
+                </div>
+                <div class="kv">
+                    <span>Joined</span><span>{{ user.joined }}</span>
+                </div>
+                <div class="kv">
+                    <span>Location</span><span>{{ user.location }}</span>
+                </div>
+                <div class="kv">
+                    <span>Posts</span><span>{{ user.posts }}</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Skills</h3>
+                <div class="skills">
+                    {% for skill in user.skills %}
+                    <div class="skill">{{ skill }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if user.bio %}
+            <div class="section">
+                <h3>Bio</h3>
+                <p style="font-size: 0.9rem; color: #aaa; line-height: 1.7">
+                    {{ user.bio }}
+                </p>
+            </div>
+            {% endif %}
+        </div>
+
+        {% include "partials/footer.html" %}
+    </body>
+</html>

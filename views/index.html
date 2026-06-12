@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{ title }}</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: "Segoe UI", system-ui, sans-serif;
+                background: #0f0f13;
+                color: #e2e2e9;
+                min-height: 100vh;
+            }
+            header {
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                border-bottom: 1px solid #2d2d4e;
+                padding: 1.5rem 2rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            header h1 {
+                font-size: 1.5rem;
+                font-weight: 700;
+                background: linear-gradient(90deg, #7c6af7, #06b6d4);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            header span {
+                font-size: 0.75rem;
+                background: #7c6af722;
+                color: #7c6af7;
+                border: 1px solid #7c6af744;
+                border-radius: 999px;
+                padding: 0.2rem 0.7rem;
+            }
+            .hero {
+                background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+                padding: 4rem 2rem;
+                text-align: center;
+                border-bottom: 1px solid #2d2d4e;
+            }
+            .hero h2 {
+                font-size: 2.5rem;
+                font-weight: 800;
+                margin-bottom: 0.75rem;
+            }
+            .hero h2 em {
+                font-style: normal;
+                background: linear-gradient(90deg, #7c6af7, #06b6d4);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .hero p {
+                color: #888;
+                font-size: 1.1rem;
+                max-width: 540px;
+                margin: 0 auto 2rem;
+            }
+            .badges {
+                display: flex;
+                gap: 0.75rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .badge {
+                background: #1e1e2e;
+                border: 1px solid #2d2d4e;
+                border-radius: 8px;
+                padding: 0.4rem 1rem;
+                font-size: 0.8rem;
+                color: #aaa;
+            }
+            .badge strong {
+                color: #e2e2e9;
+            }
+            main {
+                max-width: 900px;
+                margin: 3rem auto;
+                padding: 0 2rem;
+            }
+            h3 {
+                font-size: 1rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: #7c6af7;
+                margin-bottom: 1.25rem;
+            }
+            .card-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 1rem;
+                margin-bottom: 3rem;
+            }
+            .card {
+                background: #1a1a2e;
+                border: 1px solid #2d2d4e;
+                border-radius: 12px;
+                padding: 1.5rem;
+                transition:
+                    border-color 0.2s,
+                    transform 0.2s;
+            }
+            .card:hover {
+                border-color: #7c6af7;
+                transform: translateY(-2px);
+            }
+            .card-icon {
+                font-size: 2rem;
+                margin-bottom: 0.75rem;
+            }
+            .card h4 {
+                font-size: 1rem;
+                font-weight: 600;
+                margin-bottom: 0.4rem;
+            }
+            .card p {
+                font-size: 0.85rem;
+                color: #888;
+                line-height: 1.6;
+            }
+            .tag {
+                display: inline-block;
+                font-size: 0.7rem;
+                background: #7c6af722;
+                color: #7c6af7;
+                border: 1px solid #7c6af744;
+                border-radius: 999px;
+                padding: 0.15rem 0.6rem;
+                margin-top: 0.75rem;
+            }
+            .tag.cyan {
+                background: #06b6d422;
+                color: #06b6d4;
+                border-color: #06b6d444;
+            }
+            .stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+                margin-bottom: 3rem;
+            }
+            .stat {
+                background: #1a1a2e;
+                border: 1px solid #2d2d4e;
+                border-radius: 12px;
+                padding: 1.5rem;
+                text-align: center;
+            }
+            .stat .value {
+                font-size: 2rem;
+                font-weight: 800;
+                background: linear-gradient(90deg, #7c6af7, #06b6d4);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .stat .label {
+                font-size: 0.8rem;
+                color: #666;
+                margin-top: 0.25rem;
+            }
+            .demo-links {
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+                margin-bottom: 3rem;
+            }
+            .demo-links a {
+                background: linear-gradient(135deg, #7c6af7, #06b6d4);
+                color: #fff;
+                text-decoration: none;
+                padding: 0.6rem 1.4rem;
+                border-radius: 8px;
+                font-size: 0.9rem;
+                font-weight: 600;
+                transition: opacity 0.2s;
+            }
+            .demo-links a:hover {
+                opacity: 0.85;
+            }
+            .demo-links a.ghost {
+                background: transparent;
+                border: 1px solid #7c6af7;
+                color: #7c6af7;
+            }
+            footer {
+                text-align: center;
+                padding: 2rem;
+                color: #444;
+                font-size: 0.8rem;
+                border-top: 1px solid #1e1e2e;
+                margin-top: 2rem;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>ExpressCpp</h1>
+            <span>v1.0 · Inja {{ engine_version }}</span>
+        </header>
+
+        <div class="hero">
+            <h2>Welcome, <em>{{ name }}</em></h2>
+            <p>{{ tagline }}</p>
+            <div class="badges">
+                {% for badge in badges %}
+                <div class="badge">
+                    <strong>{{ badge.key }}</strong> · {{ badge.value }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <main>
+            <h3>Stats</h3>
+            <div class="stats">
+                {% for stat in stats %}
+                <div class="stat">
+                    <div class="value">{{ stat.value }}</div>
+                    <div class="label">{{ stat.label }}</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <h3>Features</h3>
+            <div class="card-grid">
+                {% for feature in features %}
+                <div class="card">
+                    <div class="card-icon">{{ feature.icon }}</div>
+                    <h4>{{ feature.name }}</h4>
+                    <p>{{ feature.desc }}</p>
+                    {% if feature.new %}
+                    <span class="tag">New</span>
+                    {% else %}
+                    <span class="tag cyan">Stable</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <h3>More demos</h3>
+            <div class="demo-links">
+                <a href="/view/profile">Profile Page</a>
+                <a href="/view/table">Data Table</a>
+                <a href="/api/v1/users" class="ghost">JSON API →</a>
+            </div>
+        </main>
+
+        {% include "partials/footer.html" %}
+    </body>
+</html>

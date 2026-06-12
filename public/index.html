@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>expressCpp — Blazing Fast C++ Web Framework</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+
+    <div class="container">
+        <header>
+            <div class="badge">C++17 Web Framework</div>
+            <h1>express<span class="gradient-text">Cpp</span></h1>
+            <p class="subtitle">A high-performance web framework replicating Express.js syntax in compiled C++, powered by uWebSockets.</p>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">&lt; 1ms</div>
+                <div class="stat-label">Avg Response Latency</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">110k+</div>
+                <div class="stat-label">Requests / Sec (uWS)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">C++17</div>
+                <div class="stat-label">Standard Specification</div>
+            </div>
+        </section>
+
+        <section class="routes-section">
+            <h2>Framework <span class="gradient-text">Interactive Sandbox</span></h2>
+            <p class="section-desc">Click any of the endpoints below to test different subsystems of the expressCpp engine.</p>
+            
+            <div class="routes-grid">
+                <div class="route-card">
+                    <span class="method get">GET</span>
+                    <h3>Static Text Welcome</h3>
+                    <p class="route-path">/welcome</p>
+                    <p class="route-desc">Simple plaintext route returning basic framework and library stats.</p>
+                    <a href="/welcome" target="_blank" class="btn">Test Route</a>
+                </div>
+
+                <div class="route-card">
+                    <span class="method get">GET</span>
+                    <h3>JSON Payload Data</h3>
+                    <p class="route-path">/api/data</p>
+                    <p class="route-desc">Returns a JSON object generated inline via nlohmann/json integration.</p>
+                    <a href="/api/data" target="_blank" class="btn">Test Route</a>
+                </div>
+
+                <div class="route-card">
+                    <span class="method get">GET</span>
+                    <h3>Modular Router Users</h3>
+                    <p class="route-path">/api/v1/users</p>
+                    <p class="route-desc">Tests the modular, mountable router system by serving list of users.</p>
+                    <a href="/api/v1/users" target="_blank" class="btn">Test Route</a>
+                </div>
+
+                <div class="route-card">
+                    <span class="method get">GET</span>
+                    <h3>Inja Engine Dashboard</h3>
+                    <p class="route-path">/view/dashboard</p>
+                    <p class="route-desc">Renders an index template using Jinja2-style loop syntax, includes, and filters.</p>
+                    <a href="/view/dashboard" target="_blank" class="btn">Test Route</a>
+                </div>
+
+                <div class="route-card">
+                    <span class="method get">GET</span>
+                    <h3>Inja Engine Profile</h3>
+                    <p class="route-path">/view/profile</p>
+                    <p class="route-desc">Renders a user profile template showcasing nested nlohmann JSON data mapping.</p>
+                    <a href="/view/profile" target="_blank" class="btn">Test Route</a>
+                </div>
+
+                <div class="route-card">
+                    <span class="method get">GET</span>
+                    <h3>Inja Engine Table</h3>
+                    <p class="route-path">/view/table</p>
+                    <p class="route-desc">Renders a tabular layout using template index iteration macros.</p>
+                    <a href="/view/table" target="_blank" class="btn">Test Route</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="code-preview">
+            <h2>Clean <span class="gradient-text">Express-like Syntax</span></h2>
+            <div class="code-box">
+                <pre><code><span class="keyword">#include</span> <span class="string">"express.hpp"</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="keyword">auto</span> app = express::express();
+
+    app->get(<span class="string">"/"</span>, [](<span class="keyword">auto</span>& req, <span class="keyword">auto</span>& res, <span class="keyword">auto</span> next) {
+        res.send(<span class="string">"Welcome to C++ Express!"</span>);
+    });
+
+    app->listen(<span class="number">8080</span>);
+}</code></pre>
+            </div>
+        </section>
+
+        <footer>
+            <p>expressCpp project sandbox. Built with uWebSockets and C++17.</p>
+        </footer>
+    </div>
+</body>
+</html>

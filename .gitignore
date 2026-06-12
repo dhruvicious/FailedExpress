@@ -1,0 +1,23 @@
+# Prerequisites
+*.d
+
+# Object files and Libraries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+
+# CMake Build Directory
+/build/
+
+# IDEs, Editors, and OS-specific files
+.DS_Store
+.cache/
+.vscode/
+.zed/
+.idea/
+
+# Local configuration/testing folders
+/test_json/

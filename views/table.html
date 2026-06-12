@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>{{ title }}</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: "Segoe UI", system-ui, sans-serif;
+                background: #0f0f13;
+                color: #e2e2e9;
+                min-height: 100vh;
+            }
+            .back {
+                display: inline-block;
+                color: #7c6af7;
+                text-decoration: none;
+                font-size: 0.85rem;
+                padding: 1.5rem 2rem;
+            }
+            .back:hover {
+                text-decoration: underline;
+            }
+            .container {
+                max-width: 860px;
+                margin: 0 auto;
+                padding: 0 2rem 3rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+                font-weight: 800;
+                margin-bottom: 0.4rem;
+            }
+            p.sub {
+                color: #666;
+                font-size: 0.9rem;
+                margin-bottom: 2rem;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background: #1a1a2e;
+                border-radius: 12px;
+                overflow: hidden;
+                border: 1px solid #2d2d4e;
+            }
+            thead {
+                background: #12122a;
+            }
+            th {
+                text-align: left;
+                padding: 0.9rem 1.25rem;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.07em;
+                color: #666;
+                font-weight: 600;
+            }
+            td {
+                padding: 0.9rem 1.25rem;
+                font-size: 0.9rem;
+                border-bottom: 1px solid #1e1e2e;
+            }
+            tr:last-child td {
+                border-bottom: none;
+            }
+            tr:hover td {
+                background: #1e1e3a;
+            }
+            .status {
+                display: inline-block;
+                font-size: 0.75rem;
+                padding: 0.2rem 0.65rem;
+                border-radius: 999px;
+                font-weight: 600;
+            }
+            .status.active {
+                background: #10b98122;
+                color: #10b981;
+                border: 1px solid #10b98144;
+            }
+            .status.inactive {
+                background: #ef444422;
+                color: #ef4444;
+                border: 1px solid #ef444444;
+            }
+            .status.pending {
+                background: #f59e0b22;
+                color: #f59e0b;
+                border: 1px solid #f59e0b44;
+            }
+            .row-num {
+                color: #444;
+                font-size: 0.8rem;
+            }
+            tfoot td {
+                color: #555;
+                font-size: 0.8rem;
+                padding: 0.75rem 1.25rem;
+                border-top: 1px solid #2d2d4e;
+            }
+        </style>
+    </head>
+    <body>
+        <a class="back" href="/view/dashboard">← Back to Dashboard</a>
+
+        <div class="container">
+            <h1>{{ title }}</h1>
+            <p class="sub">
+                {{ count }} records · rendered server-side by Inja
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td class="row-num">{{ loop.index1 }}</td>
+                        <td><strong>{{ row.name }}</strong></td>
+                        <td style="color: #888">{{ row.email }}</td>
+                        <td>{{ row.role }}</td>
+                        <td>
+                            <span class="status {{ row.status }}"
+                                >{{ row.status }}</span
+                            >
+                        </td>
+                        <td style="color: #888">{{ row.joined }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="6">Total {{ count }} users</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        {% include "partials/footer.html" %}
+    </body>
+</html>
